@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="terracotta">
+  <title>Los demostrativos — Ejercicios interactivos de gramática</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-elevated: #fcf8f2;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --primary-border: #c98a6b;
+      --secondary: #8f6524;
+      --secondary-border: #c4b29e;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --tertiary-border: #b5d6c9;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fae6e6;
+      --on-error-container: #7d1919;
+      --error-border: #dfb3b3;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Shared tokens */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Type scale (Focused Tool with stepped-up Cormorant display) */
+      --display-size: clamp(2.125rem, 1.5rem + 2.5vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1.03125rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1020px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Hero header */
+    .hero {
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      margin: 0;
+      max-width: 62ch;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-sm);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Summary arch cards */
+    .summary-section {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .arch-figure {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 2.25rem;
+      line-height: 1.05;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .arch-caption {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .arch-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .global-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .global-score {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge-neutral {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: var(--warm-hairline);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out),
+                  box-shadow var(--dur-micro) var(--ease-in-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border-color: var(--secondary-border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-secondary[data-armed="true"] {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error-border);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Task sections */
+    .task-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .task-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .task-title-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .task-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .task-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .task-instruction {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 68ch;
+    }
+
+    .task-meta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Tarea 1: Verdadero / Falso */
+    .vf-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .vf-row-wrap {
+      container-type: inline-size;
+    }
+
+    .vf-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .vf-row.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+
+    .vf-row.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error-border);
+    }
+
+    .item-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2rem;
+      height: 2rem;
+      padding-inline: var(--space-xs);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vf-sentence {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .vf-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .vf-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out),
+                  box-shadow var(--dur-micro) var(--ease-in-out);
+    }
+
+    .vf-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .vf-btn.selected-correct {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    .vf-btn.selected-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+    }
+
+    .status-pill.ok {
+      color: var(--on-tertiary-container);
+      background: var(--tertiary-container);
+      border: 1px solid var(--tertiary-border);
+    }
+
+    .status-pill.err {
+      color: var(--on-error-container);
+      background: var(--error-container);
+      border: 1px solid var(--error-border);
+    }
+
+    @container (max-width: 600px) {
+      .vf-row {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+      .vf-controls {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+      }
+    }
+
+    /* Tarea 2: Drag & Drop + Click-to-place */
+    .bank-box {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .bank-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .bank-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .bank-status {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      min-height: 48px;
+      align-items: center;
+    }
+
+    .bank-word {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-elevated);
+      color: var(--on-surface);
+      border: 1px solid var(--secondary-border);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      box-shadow: var(--soft-shadow);
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-in-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  opacity var(--dur-micro) var(--ease-in-out);
+    }
+
+    .bank-word:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .bank-word.is-picked {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .bank-word.is-used,
+    .bank-word:disabled {
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+      box-shadow: none;
+      opacity: 0.58;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .dd-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .dd-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      line-height: 1.7;
+    }
+
+    .dd-row.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+
+    .dd-row.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error-border);
+    }
+
+    .dd-sentence {
+      flex: 1 1 260px;
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    .drop-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-width: 124px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      margin-inline-end: var(--space-xs);
+      vertical-align: middle;
+      border-radius: var(--rounded);
+      border: 2px dashed var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  box-shadow var(--dur-micro) var(--ease-in-out);
+    }
+
+    .drop-slot.is-over {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      border-style: solid;
+    }
+
+    .drop-slot.is-filled {
+      border-style: solid;
+      border-color: var(--secondary-border);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .drop-slot.is-slot-correct {
+      border-color: var(--tertiary);
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .drop-slot.is-slot-wrong {
+      border-color: var(--error);
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .slot-remove {
+      font-size: 1rem;
+      line-height: 1;
+      opacity: 0.85;
+      margin-inline-start: var(--space-xs);
+    }
+
+    .task-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+
+    .inline-feedback {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .inline-feedback.is-ok {
+      color: var(--tertiary);
+    }
+
+    .inline-feedback.is-err {
+      color: var(--error);
+    }
+
+    /* Tarea 3: Multiple choice */
+    .mc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .mc-card-wrap {
+      container-type: inline-size;
+    }
+
+    .mc-card {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+      height: 100%;
+    }
+
+    .mc-card.is-correct {
+      border-color: var(--tertiary-border);
+      background: var(--tertiary-container);
+    }
+
+    .mc-card.is-wrong {
+      border-color: var(--error-border);
+      background: var(--error-container);
+    }
+
+    .mc-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .mc-prompt {
+      margin: 0;
+      font-size: var(--body-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    .mc-blank-fill {
+      display: inline-block;
+      min-width: 68px;
+      padding: 0 var(--space-xs);
+      border-bottom: 2px solid var(--primary);
+      text-align: center;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .mc-card.is-correct .mc-blank-fill {
+      border-bottom-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+
+    .mc-card.is-wrong .mc-blank-fill {
+      border-bottom-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    .mc-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    @container (max-width: 340px) {
+      .mc-options {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .mc-opt {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--secondary-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out),
+                  box-shadow var(--dur-micro) var(--ease-in-out);
+    }
+
+    .mc-opt:hover {
+      background: var(--surface-container-high);
+    }
+
+    .mc-opt.selected-correct {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+      font-weight: 700;
+    }
+
+    .mc-opt.selected-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+
+      .arch-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .task-panel {
+        padding: var(--space-md);
+      }
+
+      .mc-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="hero">
+      <div class="kicker-row">
+        <span class="kicker">Gramática española · Práctica interactiva</span>
+        <span class="badge-neutral" id="global-progress-pill">0 / 28 completados</span>
+      </div>
+      <h1 class="title">Los <em>demostrativos</em></h1>
+      <p class="hero-lede">
+        Conjunto de tres tareas interactivas para practicar la concordancia de género y número y el uso contextual de los determinantes y pronombres demostrativos.
+      </p>
+      <div class="ornament-rule">◆ Tres tareas · 28 ítems ◆</div>
+    </header>
+
+    <section class="summary-section" aria-label="Resumen de progreso">
+      <div class="arch-grid">
+        <a class="arch-card" href="#tarea-1">
+          <span class="arch-label">Tarea 1</span>
+          <span class="arch-figure" id="summary-t1">0 / 10</span>
+          <span class="arch-caption" id="summary-t1-sub">0 aciertos</span>
+          <span class="arch-sub">Este, esta, estos, estas</span>
+        </a>
+        <a class="arch-card is-featured" href="#tarea-2">
+          <span class="arch-label">Tarea 2</span>
+          <span class="arch-figure" id="summary-t2">0 / 8</span>
+          <span class="arch-caption" id="summary-t2-sub">0 aciertos</span>
+          <span class="arch-sub">Determinantes (arrastrar)</span>
+        </a>
+        <a class="arch-card" href="#tarea-3">
+          <span class="arch-label">Tarea 3</span>
+          <span class="arch-figure" id="summary-t3">0 / 10</span>
+          <span class="arch-caption" id="summary-t3-sub">0 aciertos</span>
+          <span class="arch-sub">Opción múltiple</span>
+        </a>
+      </div>
+
+      <div class="global-bar">
+        <div class="global-score">
+          <span class="badge-emerald" id="global-score-badge">Aciertos totales: 0 / 28</span>
+          <span class="inline-feedback" id="global-status-msg">Selecciona una tarea para comenzar.</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-reset-all" onclick="handleResetAll(this)">
+          Reiniciar todo
+        </button>
+      </div>
+    </section>
+
+    <main class="page-grid" style="padding: 0; max-width: none; gap: var(--space-xl);">
+      <!-- TAREA 1 -->
+      <section class="task-panel" id="tarea-1" aria-labelledby="t1-heading">
+        <div class="task-header">
+          <div class="task-title-group">
+            <span class="kicker">Tarea 1</span>
+            <h2 class="task-title" id="t1-heading">Este, esta, estos, <em>estas</em></h2>
+            <p class="task-instruction">Marca si la oración es correcta o no.</p>
+          </div>
+          <div class="task-meta-actions">
+            <span class="badge-emerald" id="t1-badge">0 / 10 aciertos</span>
+            <button type="button" class="btn btn-secondary" onclick="resetTask1()">Reiniciar tarea 1</button>
+          </div>
+        </div>
+        <div class="vf-list" id="t1-list"></div>
+      </section>
+
+      <!-- TAREA 2 -->
+      <section class="task-panel" id="tarea-2" aria-labelledby="t2-heading">
+        <div class="task-header">
+          <div class="task-title-group">
+            <span class="kicker">Tarea 2</span>
+            <h2 class="task-title" id="t2-heading">Determinantes - Los <em>demostrativos</em></h2>
+            <p class="task-instruction">
+              Completa con el demostrativo más adecuado: este • esos • esas • aquel • estas • aquellas • aquella • esta
+            </p>
+          </div>
+          <div class="task-meta-actions">
+            <span class="badge-emerald" id="t2-badge">0 / 8 aciertos</span>
+            <button type="button" class="btn btn-secondary" onclick="resetTask2()">Reiniciar tarea 2</button>
+          </div>
+        </div>
+
+        <div class="bank-box" aria-label="Banco de palabras">
+          <div class="bank-header">
+            <span class="bank-label">Banco de palabras</span>
+            <span class="bank-status" id="t2-bank-status">Arrastra una palabra al hueco o selecciónala con un clic y pulsa un hueco.</span>
+          </div>
+          <div class="word-bank" id="t2-bank"></div>
+        </div>
+
+        <div class="dd-list" id="t2-list"></div>
+
+        <div class="task-footer-actions">
+          <p class="inline-feedback" id="t2-feedback">Coloca las palabras en los huecos y comprueba tu resultado.</p>
+          <button type="button" class="btn btn-primary" id="btn-check-t2" onclick="checkTask2()">Comprobar tarea 2</button>
+        </div>
+      </section>
+
+      <!-- TAREA 3 -->
+      <section class="task-panel" id="tarea-3" aria-labelledby="t3-heading">
+        <div class="task-header">
+          <div class="task-title-group">
+            <span class="kicker">Tarea 3</span>
+            <h2 class="task-title" id="t3-heading">Los demostrativos - <em>Opción múltiple</em></h2>
+            <p class="task-instruction">Elige la opción correcta.</p>
+          </div>
+          <div class="task-meta-actions">
+            <span class="badge-emerald" id="t3-badge">0 / 10 aciertos</span>
+            <button type="button" class="btn btn-secondary" onclick="resetTask3()">Reiniciar tarea 3</button>
+          </div>
+        </div>
+        <div class="mc-grid" id="t3-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const TAREA1_DATA = [
+      { id: 1, text: `Esta sopa está fría.`, answer: true },
+      { id: 2, text: `Me encanta esta actor.`, answer: false },
+      { id: 3, text: `Estos son los padres de Ángela.`, answer: true },
+      { id: 4, text: `¿De quién es esta lápiz?`, answer: false },
+      { id: 5, text: `Estas yogures no tienen azúcar.`, answer: false },
+      { id: 6, text: `Este es el mejor restaurante de la ciudad.`, answer: true },
+      { id: 7, text: `Estas son mis mejores amigas.`, answer: true },
+      { id: 8, text: `Esta problema tiene fácil solución.`, answer: false },
+      { id: 9, text: `Esta moto es una Harley-Davidson.`, answer: true },
+      { id: 10, text: `Este estudiante es muy listo.`, answer: true }
+    ];
+
+    const TAREA2_BANK = [
+      `este`,
+      `esos`,
+      `esas`,
+      `aquel`,
+      `estas`,
+      `aquellas`,
+      `aquella`,
+      `esta`
+    ];
+
+    const TAREA2_DATA = [
+      { id: 1, rest: `mañana de invierno Encarna y yo fuimos a pasear por el campo.`, answer: `aquella` },
+      { id: 2, rest: `niños que ves allí van a la misma escuela que yo.`, answer: `esos` },
+      { id: 3, rest: `es mi recomendación, ¿qué piensas?`, answer: `esta` },
+      { id: 4, rest: `árbol al final de la calle tiene más de cien años.`, answer: `aquel` },
+      { id: 5, rest: `maletas de aquí son muy pesadas.`, answer: `estas` },
+      { id: 6, rest: `libro es muy útil, ¿quieres leerlo?`, answer: `este` },
+      { id: 7, rest: `flores están secas, seguro que nadie las riega.`, answer: `esas` },
+      { id: 8, rest: `casas a lo lejos son de la misma familia.`, answer: `aquellas` }
+    ];
+
+    const TAREA3_DATA = [
+      {
+        id: 1,
+        parts: [`Me encanta `, ` chaqueta de ahí. ¡Me la voy a comprar!`],
+        options: [`a) esta`, `b) ese`, `c) esa`, `d) aquel`],
+        answerIndex: 2
+      },
+      {
+        id: 2,
+        parts: [`¿Te acuerdas de `, ` tiempos? Nos lo pasamos tan bien.`],
+        options: [`a) aquel`, `b) estos`, `c) aquellos`, `d) aquellas`],
+        answerIndex: 2
+      },
+      {
+        id: 3,
+        parts: [``, ` libro de aquí es de Juan. `, ` de allí es el mío.`],
+        options: [`a) ese / este`, `b) este / aquel`, `c) esta / aquel`, `d) este / aquellos`],
+        answerIndex: 1
+      },
+      {
+        id: 4,
+        parts: [``, ` chicos son más altos que `, `.`],
+        options: [`a) esas / aquellas`, `b) aquellos / estas`, `c) eses / aquellos`, `d) estos / aqueous`],
+        answerIndex: 1
+      },
+      {
+        id: 5,
+        parts: [``, ` chica de allí es mi prima. Se llama Clara.`],
+        options: [`a) aquel`, `b) aquella`, `c) esta`, `d) esas`],
+        answerIndex: 1
+      },
+      {
+        id: 6,
+        parts: [``, ` no son las chicas de las que te hablé.`],
+        options: [`a) esa`, `b) aquel`, `c) esas`, `d) aquellos`],
+        answerIndex: 2
+      },
+      {
+        id: 7,
+        parts: [`Te he comprado `, ` jersey y `, ` libro para tu cumpleaños.`],
+        options: [`a) esta / este`, `b) aquel / esa`, `c) ese / esta`, `d) este / este`],
+        answerIndex: 3
+      },
+      {
+        id: 8,
+        parts: [``, ` coche de allá es el de Carlos.`],
+        options: [`a) aquel`, `b) ese`, `c) este`, `d) aquella`],
+        answerIndex: 0
+      },
+      {
+        id: 9,
+        parts: [`¿Qué vas a hacer `, ` noche? Porque yo estoy en casa.`],
+        options: [`a) aquella`, `b) este`, `c) esta`, `d) este`],
+        answerIndex: 2
+      },
+      {
+        id: 10,
+        parts: [`Recuerdo que `, ` mañana me levanté muy pronto.`],
+        options: [`a) esta`, `b) aquella`, `c) esas`, `d) estas`],
+        answerIndex: 1
+      }
+    ];
+
+    let appState = {
+      t1: {},
+      t2: {},
+      t2Checked: false,
+      t3: {}
+    };
+
+    let pickedWord = null;
+    let draggingWord = null;
+
+    function capitalizeFirst(word) {
+      if (!word) return ``;
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* ignore transient persistence error */
+        }
+      }
+    }
+
+    function selectTask1(itemId, choice) {
+      appState.t1[String(itemId)] = choice;
+      renderTask1();
+      updateSummaries();
+      persistState();
+    }
+
+    function resetTask1() {
+      appState.t1 = {};
+      renderTask1();
+      updateSummaries();
+      persistState();
+    }
+
+    function renderTask1() {
+      const container = document.getElementById(`t1-list`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      TAREA1_DATA.forEach(function (item) {
+        const key = String(item.id);
+        const userChoice = Object.prototype.hasOwnProperty.call(appState.t1, key) ? appState.t1[key] : null;
+        const isAnswered = userChoice !== null;
+        const isCorrect = isAnswered && userChoice === item.answer;
+
+        const wrap = document.createElement(`div`);
+        wrap.className = `vf-row-wrap`;
+
+        const row = document.createElement(`div`);
+        row.className = `vf-row` + (isAnswered ? (isCorrect ? ` is-correct` : ` is-wrong`) : ``);
+
+        const num = document.createElement(`span`);
+        num.className = `item-num`;
+        num.textContent = String(item.id);
+
+        const sentence = document.createElement(`p`);
+        sentence.className = `vf-sentence`;
+        sentence.textContent = item.text;
+
+        const controls = document.createElement(`div`);
+        controls.className = `vf-controls`;
+
+        const btnV = document.createElement(`button`);
+        btnV.type = `button`;
+        btnV.className = `vf-btn` + (userChoice === true ? (isCorrect ? ` selected-correct` : ` selected-wrong`) : ``);
+        btnV.textContent = `Verdadero`;
+        btnV.setAttribute(`aria-pressed`, userChoice === true ? `true` : `false`);
+        btnV.onclick = function () { selectTask1(item.id, true); };
+
+        const btnF = document.createElement(`button`);
+        btnF.type = `button`;
+        btnF.className = `vf-btn` + (userChoice === false ? (isCorrect ? ` selected-correct` : ` selected-wrong`) : ``);
+        btnF.textContent = `Falso`;
+        btnF.setAttribute(`aria-pressed`, userChoice === false ? `true` : `false`);
+        btnF.onclick = function () { selectTask1(item.id, false); };
+
+        controls.appendChild(btnV);
+        controls.appendChild(btnF);
+
+        if (isAnswered) {
+          const pill = document.createElement(`span`);
+          pill.className = `status-pill ` + (isCorrect ? `ok` : `err`);
+          pill.textContent = isCorrect ? `Correcto` : `Incorrecto`;
+          controls.appendChild(pill);
+        }
+
+        row.appendChild(num);
+        row.appendChild(sentence);
+        row.appendChild(controls);
+        wrap.appendChild(row);
+        container.appendChild(wrap);
+      });
+    }
+
+    function getUsedBankWords() {
+      const used = new Set();
+      Object.keys(appState.t2).forEach(function (k) {
+        if (appState.t2[k]) used.add(appState.t2[k]);
+      });
+      return used;
+    }
+
+    function pickBankWord(word) {
+      const used = getUsedBankWords();
+      if (used.has(word)) return;
+      pickedWord = pickedWord === word ? null : word;
+      renderTask2();
+    }
+
+    function placeWordInSlot(slotId, word) {
+      if (!word) return;
+      const key = String(slotId);
+      Object.keys(appState.t2).forEach(function (existingKey) {
+        if (appState.t2[existingKey] === word) {
+          delete appState.t2[existingKey];
+        }
+      });
+      appState.t2[key] = word;
+      appState.t2Checked = false;
+      pickedWord = null;
+      draggingWord = null;
+      renderTask2();
+      updateSummaries();
+      persistState();
+    }
+
+    function clearSlot(slotId) {
+      const key = String(slotId);
+      if (appState.t2[key]) {
+        delete appState.t2[key];
+        appState.t2Checked = false;
+        renderTask2();
+        updateSummaries();
+        persistState();
+      }
+    }
+
+    function handleSlotAction(slotId) {
+      const key = String(slotId);
+      if (pickedWord) {
+        placeWordInSlot(slotId, pickedWord);
+      } else if (appState.t2[key]) {
+        clearSlot(slotId);
+      }
+    }
+
+    function checkTask2() {
+      const filledCount = Object.keys(appState.t2).length;
+      const fb = document.getElementById(`t2-feedback`);
+      if (filledCount === 0) {
+        if (fb) {
+          fb.textContent = `Coloca al menos una palabra del banco en un hueco antes de comprobar.`;
+          fb.className = `inline-feedback is-err`;
+        }
+        return;
+      }
+      appState.t2Checked = true;
+      renderTask2();
+      updateSummaries();
+      persistState();
+    }
+
+    function resetTask2() {
+      appState.t2 = {};
+      appState.t2Checked = false;
+      pickedWord = null;
+      draggingWord = null;
+      renderTask2();
+      updateSummaries();
+      persistState();
+    }
+
+    function renderTask2() {
+      const bankEl = document.getElementById(`t2-bank`);
+      const listEl = document.getElementById(`t2-list`);
+      const bankStatusEl = document.getElementById(`t2-bank-status`);
+      const fbEl = document.getElementById(`t2-feedback`);
+      if (!bankEl || !listEl) return;
+
+      const usedWords = getUsedBankWords();
+      bankEl.innerHTML = ``;
+
+      TAREA2_BANK.forEach(function (word) {
+        const isUsed = usedWords.has(word);
+        const isPicked = pickedWord === word && !isUsed;
+
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `bank-word` + (isUsed ? ` is-used` : ``) + (isPicked ? ` is-picked` : ``);
+        btn.textContent = word;
+        btn.disabled = isUsed;
+        btn.setAttribute(`aria-disabled`, isUsed ? `true` : `false`);
+        btn.setAttribute(`aria-pressed`, isPicked ? `true` : `false`);
+        btn.draggable = !isUsed;
+
+        if (!isUsed) {
+          btn.onclick = function () { pickBankWord(word); };
+          btn.addEventListener(`dragstart`, function (e) {
+            draggingWord = word;
+            pickedWord = null;
+            if (e.dataTransfer) {
+              e.dataTransfer.setData(`text/plain`, word);
+              e.dataTransfer.effectAllowed = `move`;
+            }
+          });
+          btn.addEventListener(`dragend`, function () {
+            draggingWord = null;
+          });
+        }
+
+        bankEl.appendChild(btn);
+      });
+
+      if (bankStatusEl) {
+        if (pickedWord) {
+          bankStatusEl.textContent = `Palabra seleccionada: «` + pickedWord + `». Pulsa un hueco para colocarla.`;
+        } else if (usedWords.size === TAREA2_BANK.length) {
+          bankStatusEl.textContent = `Has colocado todas las palabras del banco. Pulsa un hueco si deseas devolver una palabra.`;
+        } else {
+          bankStatusEl.textContent = `Arrastra una palabra al hueco o selecciónala con un clic y pulsa un hueco.`;
+        }
+      }
+
+      listEl.innerHTML = ``;
+      let correctCount = 0;
+      let filledCount = 0;
+
+      TAREA2_DATA.forEach(function (item) {
+        const key = String(item.id);
+        const placed = appState.t2[key] || null;
+        if (placed) filledCount += 1;
+        const isEvaluated = appState.t2Checked && placed !== null;
+        const isCorrect = isEvaluated && placed === item.answer;
+        if (isCorrect) correctCount += 1;
+
+        const row = document.createElement(`div`);
+        row.className = `dd-row` + (isEvaluated ? (isCorrect ? ` is-correct` : ` is-wrong`) : ``);
+
+        const num = document.createElement(`span`);
+        num.className = `item-num`;
+        num.textContent = `(` + item.id + `)`;
+
+        const sentence = document.createElement(`p`);
+        sentence.className = `dd-sentence`;
+
+        const slot = document.createElement(`button`);
+        slot.type = `button`;
+        slot.className = `drop-slot`
+          + (placed ? ` is-filled` : ``)
+          + (isEvaluated ? (isCorrect ? ` is-slot-correct` : ` is-slot-wrong`) : ``);
+        slot.setAttribute(`aria-label`, placed ? `Hueco ` + item.id + `: ` + placed + `. Pulsa para quitar o cambiar.` : `Hueco ` + item.id + ` vacío`);
+
+        if (placed) {
+          slot.textContent = capitalizeFirst(placed);
+          const removeMark = document.createElement(`span`);
+          removeMark.className = `slot-remove`;
+          removeMark.setAttribute(`aria-hidden`, `true`);
+          removeMark.textContent = `×`;
+          slot.appendChild(removeMark);
+          slot.draggable = true;
+          slot.addEventListener(`dragstart`, function (e) {
+            draggingWord = placed;
+            if (e.dataTransfer) {
+              e.dataTransfer.setData(`text/plain`, placed);
+              e.dataTransfer.effectAllowed = `move`;
+            }
+          });
+        } else {
+          slot.textContent = `____________`;
+        }
+
+        slot.onclick = function () { handleSlotAction(item.id); };
+
+        slot.addEventListener(`dragover`, function (e) {
+          e.preventDefault();
+          slot.classList.add(`is-over`);
+          if (e.dataTransfer) e.dataTransfer.dropEffect = `move`;
+        });
+        slot.addEventListener(`dragleave`, function () {
+          slot.classList.remove(`is-over`);
+        });
+        slot.addEventListener(`drop`, function (e) {
+          e.preventDefault();
+          slot.classList.remove(`is-over`);
+          const dropped = (e.dataTransfer && e.dataTransfer.getData(`text/plain`)) || draggingWord;
+          if (dropped && TAREA2_BANK.indexOf(dropped) !== -1) {
+            placeWordInSlot(item.id, dropped);
+          }
+        });
+
+        sentence.appendChild(slot);
+        sentence.appendChild(document.createTextNode(` ` + item.rest));
+
+        row.appendChild(num);
+        row.appendChild(sentence);
+
+        if (isEvaluated) {
+          const pill = document.createElement(`span`);
+          pill.className = `status-pill ` + (isCorrect ? `ok` : `err`);
+          pill.textContent = isCorrect ? `Correcto` : `Incorrecto`;
+          row.appendChild(pill);
+        }
+
+        listEl.appendChild(row);
+      });
+
+      if (fbEl) {
+        if (appState.t2Checked) {
+          fbEl.textContent = `Resultado comprobado: ` + correctCount + ` de ` + TAREA2_DATA.length + ` aciertos (` + filledCount + ` huecos completados).`;
+          fbEl.className = `inline-feedback ` + (correctCount === TAREA2_DATA.length ? `is-ok` : `is-err`);
+        } else {
+          fbEl.textContent = `Coloca las palabras en los huecos y comprueba tu resultado.`;
+          fbEl.className = `inline-feedback`;
+        }
+      }
+    }
+
+    function extractOptionWord(optLabel) {
+      return optLabel.replace(/^[a-d]\)\s*/i, ``);
+    }
+
+    function selectTask3(itemId, optionIndex) {
+      appState.t3[String(itemId)] = optionIndex;
+      renderTask3();
+      updateSummaries();
+      persistState();
+    }
+
+    function resetTask3() {
+      appState.t3 = {};
+      renderTask3();
+      updateSummaries();
+      persistState();
+    }
+
+    function renderTask3() {
+      const container = document.getElementById(`t3-list`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      TAREA3_DATA.forEach(function (item) {
+        const key = String(item.id);
+        const chosenIdx = Object.prototype.hasOwnProperty.call(appState.t3, key) ? appState.t3[key] : null;
+        const isAnswered = chosenIdx !== null;
+        const isCorrect = isAnswered && chosenIdx === item.answerIndex;
+
+        const wrap = document.createElement(`div`);
+        wrap.className = `mc-card-wrap`;
+
+        const card = document.createElement(`article`);
+        card.className = `mc-card` + (isAnswered ? (isCorrect ? ` is-correct` : ` is-wrong`) : ``);
+
+        const head = document.createElement(`div`);
+        head.className = `mc-card-head`;
+
+        const num = document.createElement(`span`);
+        num.className = `item-num`;
+        num.textContent = String(item.id);
+        head.appendChild(num);
+
+        if (isAnswered) {
+          const pill = document.createElement(`span`);
+          pill.className = `status-pill ` + (isCorrect ? `ok` : `err`);
+          pill.textContent = isCorrect ? `Correcto` : `Incorrecto`;
+          head.appendChild(pill);
+        }
+
+        const prompt = document.createElement(`p`);
+        prompt.className = `mc-prompt`;
+
+        const chosenTokens = isAnswered
+          ? extractOptionWord(item.options[chosenIdx]).split(` / `)
+          : null;
+
+        item.parts.forEach(function (part, idx) {
+          if (part) prompt.appendChild(document.createTextNode(part));
+          if (idx < item.parts.length - 1) {
+            const blank = document.createElement(`span`);
+            blank.className = `mc-blank-fill`;
+            if (chosenTokens && chosenTokens[idx]) {
+              const shouldCap = idx === 0 && part === ``;
+              blank.textContent = shouldCap ? capitalizeFirst(chosenTokens[idx]) : chosenTokens[idx];
+            } else {
+              blank.textContent = `_______`;
+            }
+            prompt.appendChild(blank);
+          }
+        });
+
+        const opts = document.createElement(`div`);
+        opts.className = `mc-options`;
+
+        item.options.forEach(function (optText, idx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `mc-opt` + (chosenIdx === idx ? (isCorrect ? ` selected-correct` : ` selected-wrong`) : ``);
+          btn.textContent = optText;
+          btn.setAttribute(`aria-pressed`, chosenIdx === idx ? `true` : `false`);
+          btn.onclick = function () { selectTask3(item.id, idx); };
+          opts.appendChild(btn);
+        });
+
+        card.appendChild(head);
+        card.appendChild(prompt);
+        card.appendChild(opts);
+        wrap.appendChild(card);
+        container.appendChild(wrap);
+      });
+    }
+
+    function updateSummaries() {
+      let t1Answered = 0;
+      let t1Correct = 0;
+      TAREA1_DATA.forEach(function (item) {
+        const key = String(item.id);
+        if (Object.prototype.hasOwnProperty.call(appState.t1, key)) {
+          t1Answered += 1;
+          if (appState.t1[key] === item.answer) t1Correct += 1;
+        }
+      });
+
+      const t2Placed = Object.keys(appState.t2).length;
+      let t2Correct = 0;
+      if (appState.t2Checked) {
+        TAREA2_DATA.forEach(function (item) {
+          if (appState.t2[String(item.id)] === item.answer) t2Correct += 1;
+        });
+      }
+
+      let t3Answered = 0;
+      let t3Correct = 0;
+      TAREA3_DATA.forEach(function (item) {
+        const key = String(item.id);
+        if (Object.prototype.hasOwnProperty.call(appState.t3, key)) {
+          t3Answered += 1;
+          if (appState.t3[key] === item.answerIndex) t3Correct += 1;
+        }
+      });
+
+      const totalCompleted = t1Answered + t2Placed + t3Answered;
+      const totalCorrect = t1Correct + t2Correct + t3Correct;
+
+      const elT1 = document.getElementById(`summary-t1`);
+      const elT1Sub = document.getElementById(`summary-t1-sub`);
+      const elT1Badge = document.getElementById(`t1-badge`);
+      if (elT1) elT1.textContent = t1Answered + ` / 10`;
+      if (elT1Sub) elT1Sub.textContent = t1Correct + ` aciertos`;
+      if (elT1Badge) elT1Badge.textContent = t1Correct + ` / 10 aciertos`;
+
+      const elT2 = document.getElementById(`summary-t2`);
+      const elT2Sub = document.getElementById(`summary-t2-sub`);
+      const elT2Badge = document.getElementById(`t2-badge`);
+      if (elT2) elT2.textContent = t2Placed + ` / 8`;
+      if (elT2Sub) elT2Sub.textContent = appState.t2Checked ? (t2Correct + ` aciertos`) : (t2Placed + ` colocados`);
+      if (elT2Badge) elT2Badge.textContent = t2Correct + ` / 8 aciertos`;
+
+      const elT3 = document.getElementById(`summary-t3`);
+      const elT3Sub = document.getElementById(`summary-t3-sub`);
+      const elT3Badge = document.getElementById(`t3-badge`);
+      if (elT3) elT3.textContent = t3Answered + ` / 10`;
+      if (elT3Sub) elT3Sub.textContent = t3Correct + ` aciertos`;
+      if (elT3Badge) elT3Badge.textContent = t3Correct + ` / 10 aciertos`;
+
+      const globalPill = document.getElementById(`global-progress-pill`);
+      const globalScore = document.getElementById(`global-score-badge`);
+      const globalMsg = document.getElementById(`global-status-msg`);
+
+      if (globalPill) globalPill.textContent = totalCompleted + ` / 28 completados`;
+      if (globalScore) globalScore.textContent = `Aciertos totales: ` + totalCorrect + ` / 28`;
+      if (globalMsg) {
+        if (totalCompleted === 0) {
+          globalMsg.textContent = `Selecciona una tarea para comenzar.`;
+        } else if (totalCompleted < 28) {
+          globalMsg.textContent = `Progreso guardado automáticamente.`;
+        } else {
+          globalMsg.textContent = `Has completado los 28 ítems de las tres tareas.`;
+        }
+      }
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Pulsa otra vez para reiniciar`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reiniciar todo`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar todo`;
+      appState = { t1: {}, t2: {}, t2Checked: false, t3: {} };
+      pickedWord = null;
+      draggingWord = null;
+      renderTask1();
+      renderTask2();
+      renderTask3();
+      updateSummaries();
+      persistState();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              t1: saved.t1 && typeof saved.t1 === `object` ? saved.t1 : {},
+              t2: saved.t2 && typeof saved.t2 === `object` ? saved.t2 : {},
+              t2Checked: Boolean(saved.t2Checked),
+              t3: saved.t3 && typeof saved.t3 === `object` ? saved.t3 : {}
+            };
+          }
+        } catch (err) {
+          /* start fresh if saved state cannot be loaded */
+        }
+      }
+
+      renderTask1();
+      renderTask2();
+      renderTask3();
+      updateSummaries();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
